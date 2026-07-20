@@ -1,0 +1,22 @@
+# Private or authoritative data roots
+private-data/
+model-cache/
+
+# Backups, generated worktrees and incomplete copies
+*-backups/
+*.worktrees/
+*.incomplete-*/
+
+# Tooling and generated directories
+.build/
+.tools/
+**/.git/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Negation can re-include a path excluded by an ordinary rule:
+# !example-project-backups/

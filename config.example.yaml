@@ -1,0 +1,26 @@
+version: 1
+
+scan_roots:
+  - D:/Projects
+
+paths:
+  registry: registry/projects.yaml
+  ignore: .devhubignore
+  audit: data/audit.jsonl
+  writer_lock: data/registry
+
+discovery:
+  max_depth: 1
+  manifest_name: .dev-hub.yml
+
+web:
+  host: 127.0.0.1
+  port: 8790
+  refresh_seconds: 15
+
+safety:
+  protected_roots:
+    - D:/PrivateData
+
+git:
+  timeout_seconds: 3

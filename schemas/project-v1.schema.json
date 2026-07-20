@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.dev-hub/schemas/project-v1.schema.json",
+  "title": "Dev Hub Project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "category", "visibility"],
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "visibility": { "enum": ["private", "public"] },
+    "level": { "enum": ["L0", "L1", "L2", "L3"] },
+    "path": { "type": "string" },
+    "description": { "type": "string", "maxLength": 240 },
+    "links": { "type": "object" },
+    "health": { "type": "object" },
+    "runtime": { "type": "object" }
+  }
+}

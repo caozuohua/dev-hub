@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>本地项目中心</title>
+    <link rel="stylesheet" href="/app.css">
+  </head>
+  <body>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <main class="shell">
+      <header>
+        <div class="brand">
+          <div class="mark">项目</div>
+          <div>
+            <p class="kicker">个人开发控制面板</p>
+            <h1>本地项目中心</h1>
+          </div>
+        </div>
+        <div class="local"><i></i>只读 · 仅限本机</div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="kicker">项目目录</p>
+          <h2>所有项目，一个入口。</h2>
+          <p>统一查看本地项目、仓库状态与服务健康度；详细操作仍由各项目自己的控制台负责。</p>
+        </div>
+        <button id="refresh">刷新状态 <span>↻</span></button>
+      </section>
+
+      <section class="metrics">
+        <article><span>已登记</span><strong id="registered">—</strong><small>纳入管理的项目</small></article>
+        <article><span>在线服务</span><strong id="online">—</strong><small>本机健康检查通过</small></article>
+        <article><span>有修改仓库</span><strong id="dirty">—</strong><small>存在未提交改动</small></article>
+        <article><span>待纳入</span><strong id="candidates">—</strong><small>仅发现，尚未管理</small></article>
+      </section>
+
+      <section class="toolbar">
+        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索项目、分类或路径"></label>
+        <div class="filters" id="filters"><button class="active" data-category="all">全部</button></div>
+      </section>
+
+      <section class="projects" id="projects">
+        <div class="loading">正在读取项目目录…</div>
+      </section>
+
+      <section class="candidate-panel">
+        <div class="section-head">
+          <div><p class="kicker">发现列表</p><h3>待纳入项目</h3></div>
+          <span>只发现，不自动管理</span>
+        </div>
+        <div id="candidate-list" class="candidate-list"><p class="empty">正在扫描安全范围…</p></div>
+      </section>
+
+      <footer>
+        <span id="updated">尚未刷新</span>
+        <span>排除规则：.devhubignore · 写操作：CLI + lock + audit</span>
+      </footer>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
